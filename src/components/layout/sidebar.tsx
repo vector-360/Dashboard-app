@@ -1,58 +1,58 @@
 "use client";
-import React from "react";
+
+import { Home, Users, Folder, Settings } from "lucide-react";
 import Link from "next/link";
-import { Home, Users, Settings, BarChart2 } from "lucide-react";
+import { usePathname } from "next/navigation";
 import clsx from "clsx";
 
-const nav = [
-  { href: "/dashboard", label: "Overview", icon: Home },
-  { href: "/dashboard/users", label: "Users", icon: Users },
-  { href: "/dashboard/analytics", label: "Analytics", icon: BarChart2 },
-  { href: "/dashboard/settings", label: "Settings", icon: Settings },
+const navItems = [
+  { label: "Dashboard", href: "/dashboard", icon: Home },
+  { label: "Projects", href: "/dashboard/projects", icon: Folder },
+  { label: "Users", href: "/dashboard/users", icon: Users },
+  { label: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
 export default function Sidebar() {
+  const pathname = usePathname();
+
   return (
-    <aside className="w-72 bg-white border-r border-slate-200 hidden md:flex flex-col">
-      <div className="px-6 py-5 border-b border-slate-100">
-        <Link href="/dashboard" className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold">SP</div>
-          <div>
-            <h1 className="text-sm font-semibold">Softpire</h1>
-            <p className="text-xs text-slate-500">Dashboard</p>
-          </div>
-        </Link>
+    <aside className="fixed top-0 left-0 h-screen w-16 md:w-20 flex flex-col bg-white border-r border-slate-200 shadow-sm transition-all duration-300 hover:w-56 group">
+      {/* Logo */}
+      <div className="flex items-center justify-center h-16 border-b border-slate-100">
+        <span className="text-indigo-600 font-bold text-lg md:block hidden group-hover:block">
+          Softpire
+        </span>
+        <span className="text-indigo-600 font-bold text-lg md:hidden">SP</span>
       </div>
 
-      <nav className="p-4 flex-1 overflow-auto">
-        <ul className="space-y-1">
-          {nav.map((item) => {
-            const Icon = item.icon;
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={clsx(
-                    "group flex items-center gap-3 px-3 py-2 rounded-md text-sm hover:bg-slate-50"
-                  )}
-                >
-                  <Icon className="w-4 h-4 text-slate-600 group-hover:text-indigo-600" />
-                  <span className="text-slate-700">{item.label}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+      {/* Navigation */}
+      <nav className="flex-1 flex flex-col mt-4">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = pathname.startsWith(item.href);
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={clsx(
+                "flex items-center gap-4 px-4 py-3 hover:bg-slate-100 transition-colors rounded-r-md",
+                isActive && "bg-indigo-50 text-indigo-600 font-medium"
+              )}
+            >
+              <Icon className="w-5 h-5" />
+              <span className="hidden group-hover:block">{item.label}</span>
+            </Link>
+          );
+        })}
       </nav>
 
-      <div className="p-4 border-t border-slate-100">
-        <div className="text-xs text-slate-500">Logged in as</div>
-        <div className="mt-2 flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-slate-200" />
-          <div>
-            <div className="text-sm font-medium">Marvy Plus</div>
-            <div className="text-xs text-slate-500">Admin</div>
-          </div>
+      {/* Footer / User */}
+      <div className="p-4 border-t border-slate-100 flex items-center gap-3 group-hover:justify-start justify-center">
+        <div className="w-8 h-8 rounded-full bg-slate-200" />
+        <div className="hidden group-hover:flex flex-col text-sm">
+          <span className="font-medium">Marvy Plus</span>
+          <span className="text-xs text-slate-500">Admin</span>
         </div>
       </div>
     </aside>
